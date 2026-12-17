@@ -68,32 +68,38 @@ APK 使用项目本地自签名证书（APK Signature Scheme v3），适合通�
 以下界面截图来自浏览器演示模式和模拟桥接的界面校验，不是真机截图；安装 APK 后读取真实系统数据。点击图片可查看原图。
 
 <p align="center">
-  <a href="docs/preview-processes.png"><img src="docs/preview-processes.png" width="320" alt="进程"><br><sub>进程</sub></a>
-  <a href="docs/preview-performance.png"><img src="docs/preview-performance.png" width="320" alt="性能"><br><sub>性能</sub></a>
+  <a href="docs/preview-processes.png" title="进程"><img src="docs/preview-processes.png" width="320" alt="进程"></a>
+  <a href="docs/preview-performance.png" title="性能"><img src="docs/preview-performance.png" width="320" alt="性能"></a>
+  <br><sub>进程 · 性能</sub>
 </p>
 
 <p align="center">
-  <a href="docs/preview-games.png"><img src="docs/preview-games.png" width="320" alt="游戏模式"><br><sub>游戏模式</sub></a>
-  <a href="docs/preview-cleanup.png"><img src="docs/preview-cleanup.png" width="320" alt="空间清理"><br><sub>空间清理</sub></a>
+  <a href="docs/preview-games.png" title="游戏模式"><img src="docs/preview-games.png" width="320" alt="游戏模式"></a>
+  <a href="docs/preview-cleanup.png" title="空间清理"><img src="docs/preview-cleanup.png" width="320" alt="空间清理"></a>
+  <br><sub>游戏模式 · 空间清理</sub>
 </p>
 
 <p align="center">
-  <a href="docs/preview-startup-cleanup.png"><img src="docs/preview-startup-cleanup.png" width="320" alt="自启动清理"><br><sub>自启动清理</sub></a>
-  <a href="docs/preview-settings.png"><img src="docs/preview-settings.png" width="320" alt="设置与关于"><br><sub>设置与关于</sub></a>
+  <a href="docs/preview-startup-cleanup.png" title="自启动清理"><img src="docs/preview-startup-cleanup.png" width="320" alt="自启动清理"></a>
+  <a href="docs/preview-settings.png" title="设置与关于"><img src="docs/preview-settings.png" width="320" alt="设置与关于"></a>
+  <br><sub>自启动清理 · 设置与关于</sub>
 </p>
 
 <p align="center">
-  <a href="docs/preview-shizuku.png"><img src="docs/preview-shizuku.png" width="320" alt="Shizuku 模式"><br><sub>Shizuku 模式</sub></a>
-  <a href="docs/preview-shizuku-auth.png"><img src="docs/preview-shizuku-auth.png" width="320" alt="Shizuku 授权"><br><sub>Shizuku 授权</sub></a>
+  <a href="docs/preview-shizuku.png" title="Shizuku 模式"><img src="docs/preview-shizuku.png" width="320" alt="Shizuku 模式"></a>
+  <a href="docs/preview-shizuku-auth.png" title="Shizuku 授权"><img src="docs/preview-shizuku-auth.png" width="320" alt="Shizuku 授权"></a>
+  <br><sub>Shizuku 模式 · Shizuku 授权</sub>
 </p>
 
 <p align="center">
-  <a href="docs/preview-performance-cpu.png"><img src="docs/preview-performance-cpu.png" width="320" alt="CPU 详情"><br><sub>CPU 详情</sub></a>
-  <a href="docs/preview-games-add.png"><img src="docs/preview-games-add.png" width="320" alt="添加游戏"><br><sub>添加游戏</sub></a>
+  <a href="docs/preview-performance-cpu.png" title="CPU 详情"><img src="docs/preview-performance-cpu.png" width="320" alt="CPU 详情"></a>
+  <a href="docs/preview-games-add.png" title="添加游戏"><img src="docs/preview-games-add.png" width="320" alt="添加游戏"></a>
+  <br><sub>CPU 详情 · 添加游戏</sub>
 </p>
 
 <p align="center">
-  <a href="docs/preview-desktop.png"><img src="docs/preview-desktop.png" width="720" alt="平板 / 桌面宽度"><br><sub>平板 / 桌面宽度</sub></a>
+  <a href="docs/preview-desktop.png" title="平板 / 桌面宽度"><img src="docs/preview-desktop.png" width="720" alt="平板 / 桌面宽度"></a>
+  <br><sub>平板 / 桌面宽度</sub>
 </p>
 
 <details>
