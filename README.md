@@ -16,6 +16,9 @@
     <img src="https://img.shields.io/github/license/ximitesccc/TaskManager?style=for-the-badge&amp;color=4c8eda" alt="License">
   </a>
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Android 10+">
+  <a href="#vibe-coding">
+    <img src="https://img.shields.io/badge/Vibe-Coding-8b5cf6?style=for-the-badge" alt="Vibe Coding">
+  </a>
 </p>
 
 <p align="center">
@@ -29,6 +32,7 @@
 
 - **包名**：`com.dsh.taskmanager`
 - **作者**：`deepseek`、`ximites`
+- **开发方式**：Vibe Coding（AI 编程代理生成与修改，作者负责最终验证与发布）
 - **版本**：`1.2.4`（versionCode 9，可直接覆盖安装旧版本）
 - **最低版本**：Android 10（API 29）
 - **目标版本**：Android 14（API 34）
@@ -304,6 +308,12 @@ npm test
 截图会输出到 `build/ui-test/`（已被 Git 忽略）；脚本发现 JavaScript 控制台错误时会失败。详细说明和脚本列表见 [tests/ui/README.md](tests/ui/README.md)。
 
 CI 定义在 [.github/workflows/ci.yml](.github/workflows/ci.yml)：一项构建 APK，另一项在 Chromium 中运行上述界面校验。真实设备上的 Shizuku / AppOps 行为仍需在手机上验证。
+
+## Vibe Coding
+
+本项目是 Vibe Coding 产物：由作者描述需求和取舍，AI 编程代理生成和修改代码，作者负责最终验证与发布。
+
+AI 生成的代码可能存在遗漏或错误，自动化构建和界面校验也不能替代真机验证。使用前请阅读源码，并自行评估 Shizuku、AppOps、结束进程等系统操作对设备和其他应用的影响。
 
 ## 开源与许可
 
