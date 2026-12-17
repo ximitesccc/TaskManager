@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform and build tools
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/app.js
+          for file in tests/ui/*.js; do node --check "$file"; done
+
+      - name: Build
+        run: bash build.sh
+
+  ui-checks:
+    name: UI checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: tests/ui/package-lock.json
+
+      - name: Install test dependencies
+        working-directory: tests/ui
+        run: npm ci
+
+      - name: Install Chromium
+        working-directory: tests/ui
+        run: npx playwright install --with-deps chromium
+
+      - name: Run UI checks
+        working-directory: tests/ui
+        run: npm test

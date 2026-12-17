@@ -1,0 +1,28 @@
+const { chromium } = require('playwright');
+const { APP_URL, outPath } = require('./helpers');
+(async () => {
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const ctx = await browser.newContext({ viewport: { width: 1100, height: 780 }, deviceScaleFactor: 1.5, colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
+  page.on('pageerror', e => errors.push('PAGEERROR: ' + e.message));
+  await page.goto(APP_URL);
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: outPath('ui-desktop-processes.png') });
+  await page.locator('[data-action="nav"][data-page="performance"]').first().click();
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: outPath('ui-desktop-performance.png') });
+  await page.locator('[data-action="open-perf"][data-perf="memory"]').click();
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: outPath('ui-desktop-memory.png') });
+  await page.locator('[data-action="nav"][data-page="processes"]').first().click();
+  await page.waitForTimeout(800);
+  await page.locator('#processList .process-row').first().click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: outPath('ui-desktop-sheet.png') });
+  console.log('errors:', JSON.stringify(errors, null, 2));
+  if (errors.length) process.exitCode = 1;
+  console.log('rail visible:', await page.locator('.rail').isVisible(), 'bottom nav visible:', await page.locator('.bottom-nav').isVisible(), 'horiz overflow:', await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth));
+  await browser.close();
+})();

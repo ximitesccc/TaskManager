@@ -1,0 +1,27 @@
+{
+  "name": "taskmanager-ui-checks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright-based visual and behavior checks for the TaskManager WebView UI.",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "browsers": "playwright install chromium",
+    "check:pages": "node pages.js",
+    "check:native": "node native-mock.js",
+    "check:shizuku": "node shizuku-mock.js",
+    "check:games": "node game-demo.js && node game-native.js",
+    "check:cleanup": "node cleanup.js",
+    "check:startup": "node startup-native.js",
+    "check:settings": "node settings.js",
+    "check:responsive": "node topbar-320.js && node game-320.js && node desktop.js",
+    "check:all": "node run-checks.js",
+    "test": "node run-checks.js"
+  },
+  "dependencies": {
+    "playwright": "1.51.1"
+  }
+}

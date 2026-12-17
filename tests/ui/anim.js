@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+const { APP_URL, outPath } = require('./helpers');
+(async () => {
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: 'light' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
+  page.on('pageerror', e => errors.push('PAGEERROR: ' + e.message));
+  await page.goto(APP_URL);
+  await page.waitForTimeout(250);
+  console.log('brand animations at 250ms:', await page.evaluate(() => document.querySelectorAll('.brand-mark svg path').length && document.querySelector('.brand-mark svg path').getAnimations().length));
+  await page.waitForTimeout(1500);
+  await page.locator('[data-action="nav"][data-page="performance"]').last().click();
+  console.log('page animation count after nav:', await page.evaluate(() => document.querySelector('#page-performance').getAnimations().length));
+  console.log('nav icon animations:', await page.evaluate(() => Array.from(document.querySelectorAll('.nav-item.active .ic')).map(el => el.getAnimations().length)));
+  await page.waitForTimeout(400);
+  console.log('button overflow:', await page.evaluate(() => getComputedStyle(document.querySelector('.stat-tile')).overflow));
+  console.log('errors:', JSON.stringify(errors));
+  if (errors.length) process.exitCode = 1;
+  await browser.close();
+})();
