@@ -1,20 +1,47 @@
-# 任务管理器 for Android
+<h1 align="center">任务管理器 for Android</h1>
 
-仿 Windows 11 任务管理器的安卓系统管理器。界面用 WebView 本地页面绘制，CPU、内存、存储、网络、电池、进程等数据通过原生 Android 接口读取；不是套壳网页，也没有联网或收集数据。
+<p align="center">
+  仿 Windows 11 任务管理器界面的 Android 系统管理器<br>
+  本地读取数据 · 不申请网络权限 · 可选 Shizuku 增强
+</p>
 
-- 包名：`com.dsh.taskmanager`
-- 作者：`deepseek`、`ximites`
-- 版本：`1.2.4`（versionCode 9，可直接覆盖安装旧版本）
-- 最低版本：Android 10（API 29）
-- 目标版本：Android 14（API 34）
-- 安装包：`TaskManager-1.2.4.apk`
-- SHA-256：`e4a2e97f2c289ff9d4d107d7b4b892ef2dd3210790f51bb012516d03e4dda24d`
-- 许可证：Apache-2.0（见 [LICENSE](LICENSE)）
-- 1.0.0 / 1.1.0 / 1.1.1 / 1.1.2 / 1.2.0 / 1.2.1 / 1.2.2 / 1.2.3 版本仍保留在同一输出目录，方便对比或回退。
+<p align="center">
+  <a href="https://github.com/ximitesccc/TaskManager/releases/latest">
+    <img src="https://img.shields.io/badge/Download-APK-2ea44f?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download APK">
+  </a>
+  <a href="https://github.com/ximitesccc/TaskManager/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/ximitesccc/TaskManager/ci.yml?branch=main&amp;style=for-the-badge&amp;label=CI" alt="CI">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/ximitesccc/TaskManager?style=for-the-badge&amp;color=4c8eda" alt="License">
+  </a>
+  <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Android 10+">
+</p>
+
+<p align="center">
+  <a href="#功能">功能</a> ·
+  <a href="#安装">安装</a> ·
+  <a href="#截图">截图</a> ·
+  <a href="#从源码构建">从源码构建</a> ·
+  <a href="#开发与测试">开发与测试</a> ·
+  <a href="#开源与许可">开源许可</a>
+</p>
+
+- **包名**：`com.dsh.taskmanager`
+- **作者**：`deepseek`、`ximites`
+- **版本**：`1.2.4`（versionCode 9，可直接覆盖安装旧版本）
+- **最低版本**：Android 10（API 29）
+- **目标版本**：Android 14（API 34）
+- **安装包**：[TaskManager-1.2.4.apk](https://github.com/ximitesccc/TaskManager/releases/latest)
+- **SHA-256**：`e4a2e97f2c289ff9d4d107d7b4b892ef2dd3210790f51bb012516d03e4dda24d`
+- **许可证**：[Apache-2.0](LICENSE)
+
+> [!NOTE]
+> 应用没有声明 `INTERNET` 权限，没有账号、云同步或遥测。CPU、内存、存储、网络、电池和进程数据都只在本机读取。
 
 ## 安装
 
-1. 在手机上打开 `TaskManager-1.2.4.apk`，按提示允许“安装未知应用”。它会覆盖安装到旧版本并保留数据。
+1. 从 [Releases](https://github.com/ximitesccc/TaskManager/releases/latest) 下载 `TaskManager-1.2.4.apk`，在手机上打开，按提示允许“安装未知应用”。它会覆盖安装到旧版本并保留数据。
 2. 首次打开即可查看 CPU、内存、存储、网络、电池和进程。
 3. 若要使用“应用历史记录”，请按 App 内的提示开启使用情况访问权限：
    系统设置 → 应用 → 特殊应用权限 → 使用情况访问 → 任务管理器。不同品牌路径可能略有差异。
@@ -35,6 +62,42 @@ APK 使用项目本地自签名证书（APK Signature Scheme v3），适合通�
 - **游戏模式**：自动识别游戏、支持从应用列表手动添加；一键清理后台内存；开启“自动加速”后，从本页启动游戏前会先清理再启动；显示 CPU、内存、温控状态和清理通道。
 - **设置与关于**：顶栏齿轮设置按钮，包含刷新速度、外观、记住上次页面、减少动画、Shizuku 增强、数据来源和关于；关于页显示作者 `deepseek`、`ximites` 和版本。
 - **其他**：实时刷新 / 暂停、1 / 2 / 5 秒刷新速度、自动 / 深色 / 浅色外观、手机底部导航与平板侧边栏自适应。
+
+## 截图
+
+以下界面截图来自浏览器演示模式和模拟桥接的界面校验，不是真机截图；安装 APK 后读取真实系统数据。点击图片可查看原图。
+
+<p align="center">
+  <a href="docs/preview-processes.png"><img src="docs/preview-processes.png" width="320" alt="进程"><br><sub>进程</sub></a>
+  <a href="docs/preview-performance.png"><img src="docs/preview-performance.png" width="320" alt="性能"><br><sub>性能</sub></a>
+</p>
+
+<p align="center">
+  <a href="docs/preview-games.png"><img src="docs/preview-games.png" width="320" alt="游戏模式"><br><sub>游戏模式</sub></a>
+  <a href="docs/preview-cleanup.png"><img src="docs/preview-cleanup.png" width="320" alt="空间清理"><br><sub>空间清理</sub></a>
+</p>
+
+<p align="center">
+  <a href="docs/preview-startup-cleanup.png"><img src="docs/preview-startup-cleanup.png" width="320" alt="自启动清理"><br><sub>自启动清理</sub></a>
+  <a href="docs/preview-settings.png"><img src="docs/preview-settings.png" width="320" alt="设置与关于"><br><sub>设置与关于</sub></a>
+</p>
+
+<p align="center">
+  <a href="docs/preview-shizuku.png"><img src="docs/preview-shizuku.png" width="320" alt="Shizuku 模式"><br><sub>Shizuku 模式</sub></a>
+  <a href="docs/preview-shizuku-auth.png"><img src="docs/preview-shizuku-auth.png" width="320" alt="Shizuku 授权"><br><sub>Shizuku 授权</sub></a>
+</p>
+
+<p align="center">
+  <a href="docs/preview-performance-cpu.png"><img src="docs/preview-performance-cpu.png" width="320" alt="CPU 详情"><br><sub>CPU 详情</sub></a>
+  <a href="docs/preview-games-add.png"><img src="docs/preview-games-add.png" width="320" alt="添加游戏"><br><sub>添加游戏</sub></a>
+</p>
+
+<p align="center">
+  <a href="docs/preview-desktop.png"><img src="docs/preview-desktop.png" width="720" alt="平板 / 桌面宽度"><br><sub>平板 / 桌面宽度</sub></a>
+</p>
+
+<details>
+<summary><strong>更新记录（1.0.0 – 1.2.4）</strong></summary>
 
 ## 1.2.4 自启动清理修复
 
@@ -116,6 +179,8 @@ APK 使用项目本地自签名证书（APK Signature Scheme v3），适合通�
 
 如果升级后仍然读不到，请先看右上角设置 → “Shizuku 增强”里的状态和报错文字。
 
+</details>
+
 ## Shizuku 增强（1.1.0 新增）
 
 普通模式下，Android 15 等系统会屏蔽 `/proc/stat` 和其他应用进程，页面只能显示本应用进程，CPU 显示为“—”。开启 Shizuku 后：
@@ -173,59 +238,13 @@ Shizuku 模式（shell/root）：
 - `cmd appops set --user 0 <package> RUN_ANY_IN_BACKGROUND ignore|allow`（仅第三方应用）
 - `cmd appops get --user 0 <package> RUN_ANY_IN_BACKGROUND`（写入后读回确认）
 
-## 截图
-
-进程、性能、CPU 详情、桌面宽度、游戏模式、添加游戏和空间清理截图来自浏览器演示模式；设置、Shizuku 和自启动清理截图来自模拟桥接数据的界面测试（不是真机截图）。实际 APK 中读取真实系统信息。
-
-### 进程
-
-![进程](docs/preview-processes.png)
-
-### 性能
-
-![性能](docs/preview-performance.png)
-
-### CPU 详情
-
-![CPU 详情](docs/preview-performance-cpu.png)
-
-### 设置与关于
-
-![设置与关于](docs/preview-settings.png)
-
-### 游戏模式
-
-![游戏模式](docs/preview-games.png)
-
-### 添加游戏
-
-![添加游戏](docs/preview-games-add.png)
-
-### 空间清理
-
-![空间清理](docs/preview-cleanup.png)
-
-### 自启动清理
-
-![自启动清理](docs/preview-startup-cleanup.png)
-
-### Shizuku 模式
-
-![Shizuku 模式](docs/preview-shizuku.png)
-
-### Shizuku 授权
-
-![Shizuku 授权](docs/preview-shizuku-auth.png)
-
-### 平板 / 桌面宽度
-
-![桌面宽度](docs/preview-desktop.png)
-
 ## 从源码构建
 
 需要 JDK 17、Android SDK Platform 34 和 Build-Tools 34.0.0；项目不使用 Gradle。`libs/` 目录已包含 Shizuku API / Provider / AIDL / Shared 13.1.5 和 AndroidX Annotation 1.3.0。当前构建脚本面向 Linux。
 
 ```bash
+git clone https://github.com/ximitesccc/TaskManager.git
+cd TaskManager
 export ANDROID_SDK_ROOT=/opt/android-sdk   # 按实际路径修改
 node --check assets/app.js                 # 可选：检查前端脚本语法
 bash build.sh
@@ -256,6 +275,7 @@ bash build.sh
 
 ```
 TaskManager/
+├── .github/workflows/ci.yml      # 构建和界面校验
 ├── AndroidManifest.xml
 ├── LICENSE
 ├── NOTICE
@@ -265,13 +285,29 @@ TaskManager/
 ├── assets/{index.html,styles.css,app.js}
 ├── libs/                         # Shizuku API 13.1.5 等依赖
 ├── res/...
+├── tests/ui/                     # Playwright 界面校验
 ├── docs/...
 └── .gitignore
 ```
 
+## 开发与测试
+
+界面由 WebView 直接加载 `assets/`，没有前端打包步骤。仓库自带一组基于 Playwright 的界面校验，使用真实的 `assets/index.html` 和模拟的 `window.AndroidSystem` 桥接，覆盖页面渲染、Shizuku 分支、清理/启动项流程、320px 窄屏和桌面宽度。
+
+```bash
+cd tests/ui
+npm ci
+npm run browsers
+npm test
+```
+
+截图会输出到 `build/ui-test/`（已被 Git 忽略）；脚本发现 JavaScript 控制台错误时会失败。详细说明和脚本列表见 [tests/ui/README.md](tests/ui/README.md)。
+
+CI 定义在 [.github/workflows/ci.yml](.github/workflows/ci.yml)：一项构建 APK，另一项在 Chromium 中运行上述界面校验。真实设备上的 Shizuku / AppOps 行为仍需在手机上验证。
+
 ## 开源与许可
 
-- 本项目以 Apache License 2.0 开源，完整条款见 [LICENSE](LICENSE)。
+- 应用源代码、构建脚本、界面校验脚本、文档与预览图全部在本仓库中，以 [Apache License 2.0](LICENSE) 发布。
 - 内置的 Shizuku 13.1.5 和 AndroidX Annotation 1.3.0 同样采用 Apache-2.0；第三方归属声明见 [NOTICE](NOTICE)。
-- 仓库不包含发布签名密钥和 `build/` 构建产物；签名与升级注意事项见上文“签名与发布”。
-- 应用当前没有网络权限，系统指标在本机读取。欢迎提交 Issue 或 Pull Request。
+- 发布签名密钥不提交到仓库，也不在公开源码中；默认构建只会生成仅供本地测试的临时密钥。签名与升级注意事项见上文“签名与发布”。
+- 应用当前没有 `INTERNET` 权限，系统指标只在本机读取。欢迎 Star、提交 Issue 或 Pull Request。
