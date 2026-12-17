@@ -1,0 +1,25 @@
+# Build output
+/build/
+*.apk
+*.aab
+
+# Signing material - never commit release keys
+keystore.jks
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# Local environment and IDE files
+local.properties
+.gradle/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs and temporary archives
+*.log
+*.tmp
+TaskManager-*-source.zip

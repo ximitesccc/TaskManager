@@ -1,0 +1,19 @@
+TaskManager for Android
+Copyright 2026 deepseek and ximites
+
+This product is licensed under the Apache License, Version 2.0.
+See LICENSE for the full license text.
+
+Third-party components included in libs/:
+
+Shizuku 13.1.5 (API, Provider, AIDL, Shared)
+Copyright RikkaApps and contributors
+Licensed under the Apache License, Version 2.0.
+https://github.com/RikkaApps/Shizuku
+License: https://github.com/RikkaApps/Shizuku/blob/master/LICENSE
+
+AndroidX Annotation 1.3.0
+Copyright The Android Open Source Project
+Licensed under the Apache License, Version 2.0.
+https://developer.android.com/jetpack/androidx
+License: https://github.com/androidx/androidx/blob/androidx-main/LICENSE.txt
